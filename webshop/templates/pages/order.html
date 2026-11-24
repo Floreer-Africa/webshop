@@ -61,6 +61,14 @@
 				{{ _("Submit Quotation") }}
 			</button>
 		{% endif %}
+		{# Floreer (floreer_app#410): rebuild this order in the cart. The handler is
+		   floreer_app's order_again.js, which re-checks that the order is the shopper's. #}
+		{% if doc.doctype == 'Sales Order' and doc.docstatus|int == 1 %}
+			<button class="btn btn-sm ml-2" data-floreer-order-again="{{ doc.name }}"
+				style="background: #b7b973; color: #1c1b18; border: none; font-weight: 600; padding: 8px 20px; border-radius: 6px;">
+				{{ _("Order again") }}
+			</button>
+		{% endif %}
 		{% if doc.doctype == 'Purchase Invoice' and doc.docstatus|int == 0 %}
 			<button class="btn btn-sm ml-2" id="submit-pi-btn"
 				style="background: #b7b973; color: #1c1b18; border: none; font-weight: 600; padding: 8px 20px; border-radius: 6px;">
