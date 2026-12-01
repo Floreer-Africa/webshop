@@ -97,7 +97,7 @@ doc_events = {
 		],
 	},
 	# Added here, not as a second `doc_events =` further down: a second assignment
-	# replaces this whole dict and silently drops every hook above (framework#288).
+	# replaces this whole dict and silently drops every hook above (framework#288, PR-Foundry/framework#343).
 	"Webshop Settings": {
 		# Google's includedRegionCodes takes at most 15. Refused at save so the operator
 		# finds out while looking at the field, rather than through customers in the
