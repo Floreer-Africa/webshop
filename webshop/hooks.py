@@ -5,18 +5,22 @@ app_title = "Webshop"
 
 # PR-Foundry/framework#165 (fork patch) — frappe v16 replaced the Desktop Icon grid
 # with the `Apps` screen (`Desktop Settings.desktop_page`, default `Apps`), which is
-# drawn ONLY from this hook. webshop declares none upstream, so its public `Webshop`
-# workspace lost its only entry point: the Link-type Desktop Icon client_app seeds
-# (framework bug-029/#038) still exists and is not hidden, but nothing renders it.
+# drawn ONLY from this hook. webshop declares none upstream, so the `Webshop`
+# workspace had no entry point (an Apps-mode site renders no Desktop Icon rows).
 #
 # It must live HERE, not in client_app: frappe/boot.py iterates
 # `for app_name in frappe.get_active_apps()` and reads each app's OWN hook, so
 # declaring it elsewhere would spend that app's tile slot on a tile labelled Webshop.
 #
-# `/desk/webshop` resolves because the public `Webshop` workspace supplies that slug;
-# a `/desk/*` route without a matching workspace is a blank flicker with no Error Log
-# row (framework#139 / bug-196). No `logo` key — webshop ships no brand asset, so boot
-# falls back to the default rather than borrowing another app's mark.
+# `/desk/webshop` resolves because webshop ships the public `Webshop` workspace that
+# supplies the slug (webshop/webshop/workspace/webshop/webshop.json, synced on install
+# and migrate; PR-Foundry/client_app#21). client_app created it at runtime until
+# client_app#19 retired that helper, which left a fresh site with this tile and no
+# page: a `/desk/*` route without a matching workspace is a blank flicker with no
+# Error Log row (framework#139 / bug-196). Guarded by
+# webshop.webshop.test_desk_workspace and client_app.tests.test_app_routes_resolve.
+# No `logo` key — webshop ships no brand asset, so boot falls back to the default
+# rather than borrowing another app's mark.
 # Upstream-owned line — re-verify after any webshop sync.
 add_to_apps_screen = [
 	{
